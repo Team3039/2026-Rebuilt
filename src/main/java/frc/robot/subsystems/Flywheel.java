@@ -99,8 +99,8 @@ public class Flywheel extends SubsystemBase {
 
         dissierdShooterSpeedv2.put(2.9, 4.52);
         dissierdShooterSpeedv2.put(3.0, 4.6);
-        dissierdShooterSpeedv2.put(3.1, 4.65);
-        dissierdShooterSpeedv2.put(4.0, 5.09);
+        dissierdShooterSpeedv2.put(3.1, 4.6);
+        dissierdShooterSpeedv2.put(4.0, 5.01);
         dissierdShooterSpeedv2.put(5.6, 5.59);
         dissierdShooterSpeedv2.put(5.9, 6.19);
 

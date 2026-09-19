@@ -56,10 +56,10 @@
   },
   "goalEndState": {
     "velocity": 0.0,
-    "rotation": 93.32312044461673
+    "rotation": 93.32312044461675
   },
   "reversed": false,
-  "folder": "Depo side poke mid",
+  "folder": "(L) Depo side poke mid",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 90.0

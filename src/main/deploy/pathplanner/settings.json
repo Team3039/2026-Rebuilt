@@ -3,14 +3,16 @@
   "robotLength": 0.9,
   "holonomicMode": true,
   "pathFolders": [
-    "Depo side mid run",
-    "Depo side poke mid",
-    "Hub start depo rush",
-    "Human side mid run",
     "Bump test",
+    "Depo side mid run",
+    "(L) Depo side poke mid",
+    "(M) Hub start depo rush",
+    "(R) Human side mid run",
     "testing "
   ],
-  "autoFolders": [],
+  "autoFolders": [
+    "New Folder"
+  ],
   "defaultMaxVel": 3.0,
   "defaultMaxAccel": 3.0,
   "defaultMaxAngVel": 540.0,

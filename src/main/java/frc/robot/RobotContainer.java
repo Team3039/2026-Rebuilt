@@ -167,7 +167,6 @@ public class RobotContainer {
                 driverPad.rightBumper().onTrue(new setIntakerollersIntake());
                 driverPad.rightTrigger().whileTrue(new StartRightPassing());
                 driverPad.leftTrigger().whileTrue(new StartLeftPassing());
-                driverPad.povUp().onTrue(new hoodToZero());
                 driverPad.rightTrigger().onTrue(new hoodToPoint());
                 driverPad.leftTrigger().onTrue(new hoodToPoint());
                 driverPad.povDown().whileTrue(new setHoodTracking());
@@ -229,8 +228,11 @@ public class RobotContainer {
                 guitar.b().whileTrue(new setIntakePassiveUp()); // the red button
                 guitar.povDown().onTrue(new setIntakerollersIntake()); // the blue button
                 guitar.rightBumper().onTrue(new setTurretTracking());
-                guitar.rightTrigger().whileTrue(new setFlyWheels()); // down on the strum bar
+                guitar.rightTrigger()
+                        .whileTrue(new setFlyWheels())
+                        .onFalse(new hoodToZero()); // down on the strum bar
                 guitar.leftTrigger().whileTrue(new setKickerBackPassive()); // up on the strum bar
+                guitar.povDown().onTrue(new hoodToZero()); //sets hood to zero
             
                 // driverPad.b().whileTrue(drivetrain.pointAtHubCommand(() ->
                 // -driverPad.getLeftY() * MaxSpeed, () -> -driverPad.getLeftX() * MaxSpeed));

@@ -17,7 +17,7 @@ public class hoodToZero extends SequentialCommandGroup {
     addCommands(
 
     
-    new ActuateHoodToSetpoint(0, .1)          
+    new ActuateHoodToSetpoint(-0.67, .1)          
     );
   }
 }

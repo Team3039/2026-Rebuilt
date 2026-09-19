@@ -9,7 +9,7 @@
       "prevControl": null,
       "nextControl": {
         "x": 7.67541111111111,
-        "y": 0.2759888888888886
+        "y": 0.2759888888888882
       },
       "isLocked": false,
       "linkedName": "hmr 5"
@@ -66,7 +66,7 @@
     "rotation": 6.881723630636974
   },
   "reversed": false,
-  "folder": "Human side mid run",
+  "folder": "(R) Human side mid run",
   "idealStartingState": {
     "velocity": 0,
     "rotation": -86.26860300083955

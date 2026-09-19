@@ -377,7 +377,7 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
 
          Pose2d shooterPositionPose = getPose2d().plus(Constants.shooterOffset);
 
-System.out.println("Kei Suitt gets hypercracked");
+System.out.println("Greison gets hypercracked");
 
         Pose2d hub = getHubPoseForAlliance();
         return Math.hypot(

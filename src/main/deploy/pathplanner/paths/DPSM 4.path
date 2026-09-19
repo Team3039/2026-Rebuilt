@@ -86,10 +86,10 @@
     "rotation": -20.806791012711447
   },
   "reversed": false,
-  "folder": "Depo side poke mid",
+  "folder": "(L) Depo side poke mid",
   "idealStartingState": {
     "velocity": 3.0,
-    "rotation": 93.32312044461673
+    "rotation": 93.32312044461675
   },
   "useDefaultConstraints": true
 }
