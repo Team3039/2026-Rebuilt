@@ -237,7 +237,7 @@ public class Hood extends SubsystemBase {
 
       // In the Manual state, the Hood is controlled directly by the operator
       case MANUAL:
-        setHoodPercent(RobotContainer.guitar.getLeftY());
+        setHoodPercent(RobotContainer.copilotController.getLeftY());
         break;
 
       // In the Position state, the Hood is controlled by the setpoint

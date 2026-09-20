@@ -5,19 +5,20 @@
 package frc.robot.commands.movementCommands;
 
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import frc.robot.commands.ActuateHoodToSetpoint;
+import frc.robot.commands.ActuateIntakeToSetpoint;
+import frc.robot.commands.startIntake;
 
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more
 // information, see:
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
-public class hoodToZero extends SequentialCommandGroup {
+public class IntakeOut extends SequentialCommandGroup {
   /** Creates a new ScoreCoralL2. */
-  public hoodToZero() {
+  public IntakeOut() {
     
     addCommands(
-
-    
-    new ActuateHoodToSetpoint(-0.67, .1)          
+        new ActuateIntakeToSetpoint(4.9, .2),
+        new startIntake()
+          
     );
   }
 }

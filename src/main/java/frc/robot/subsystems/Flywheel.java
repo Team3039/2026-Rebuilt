@@ -93,10 +93,10 @@ public class Flywheel extends SubsystemBase {
 
     private final InterpolatingDoubleTreeMap dissierdShooterSpeedv2 = new InterpolatingDoubleTreeMap();
     {
-        dissierdShooterSpeedv2.put(1.80, 4.09);
-        dissierdShooterSpeedv2.put(1.70, 4.08);
         dissierdShooterSpeedv2.put(1.60, 4.2);
-
+        dissierdShooterSpeedv2.put(1.70, 4.08);
+        dissierdShooterSpeedv2.put(1.80, 4.09);
+        dissierdShooterSpeedv2.put(1.90, 4.1);
         dissierdShooterSpeedv2.put(2.9, 4.52);
         dissierdShooterSpeedv2.put(3.0, 4.6);
         dissierdShooterSpeedv2.put(3.1, 4.6);
@@ -145,7 +145,7 @@ public class Flywheel extends SubsystemBase {
                 break;
 
             case MANUAL:
-                setShooterVelocity(RobotContainer.driverPad.getLeftY());
+                setShooterVelocity(RobotContainer.driverController.getLeftY());
                 break;
         }
     }

@@ -5,20 +5,19 @@
 package frc.robot.commands.movementCommands;
 
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import frc.robot.commands.ActuateIntakeToSetpoint;
-import frc.robot.commands.setIntakerollersIntake;
+import frc.robot.commands.ActuateHoodToSetpoint;
 
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more
 // information, see:
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
-public class IntakeIntakeing extends SequentialCommandGroup {
+public class zeroHood extends SequentialCommandGroup {
   /** Creates a new ScoreCoralL2. */
-  public IntakeIntakeing() {
+  public zeroHood() {
     
     addCommands(
-        new ActuateIntakeToSetpoint(4.9, .2),
-        new setIntakerollersIntake()
-          
+
+    
+    new ActuateHoodToSetpoint(-0.67, .1)          
     );
   }
 }

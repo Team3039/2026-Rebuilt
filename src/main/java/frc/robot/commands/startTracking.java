@@ -9,9 +9,9 @@ import frc.robot.RobotContainer;
 import frc.robot.subsystems.Turret.TurretState;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class setTurretTracking extends Command {
+public class startTracking extends Command {
   /** Creates a new SetTurretManualOverride. */
-  public setTurretTracking() {
+  public startTracking() {
     addRequirements(RobotContainer.turret);
   }
 

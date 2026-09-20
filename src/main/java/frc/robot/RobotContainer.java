@@ -32,24 +32,24 @@ import frc.robot.commands.ActuateHoodToSetpoint;
 import frc.robot.commands.AimToPass;
 import frc.robot.commands.StartLeftPassing;
 import frc.robot.commands.StartRightPassing;
-import frc.robot.commands.setFlyWheels;
+import frc.robot.commands.startFlywheels;
 import frc.robot.commands.setHoodManual;
 import frc.robot.commands.setHoodTracking;
 // import frc.robot.commands.setHoodManual;
 // import frc.robot.commands.setIntakeManual;
-import frc.robot.commands.setIntakePassiveUp;
+import frc.robot.commands.IntakeIn;
 import frc.robot.commands.setIntakePassiveUpauto;
 // import frc.robot.commands.setIntakeStop;
-import frc.robot.commands.setIntakerollersIntake;
+import frc.robot.commands.startIntake;
 // import frc.robot.commands.setIntakerollersStop;
-import frc.robot.commands.setKickerBackPassive;
+import frc.robot.commands.reverseIndexerHopper;
 // import frc.robot.commands.setKickerPassive;
 // import frc.robot.commands.setTurretIdle;
-import frc.robot.commands.setTurretTracking;
+import frc.robot.commands.startTracking;
 import frc.robot.commands.movementCommands.IntakeIdle;
-import frc.robot.commands.movementCommands.IntakeIntakeing;
+import frc.robot.commands.movementCommands.IntakeOut;
 import frc.robot.commands.movementCommands.hoodToPoint;
-import frc.robot.commands.movementCommands.hoodToZero;
+import frc.robot.commands.movementCommands.zeroHood;
 import frc.robot.commands.ActuateHoodToSetpoint;
 // import frc.robot.commands.movementCommands.IntakeZero;
 // import frc.robot.commands.movementCommands.turretToZero;
@@ -80,14 +80,14 @@ public class RobotContainer {
 
                 // (new setIntakerollersIntake()
 
-                NamedCommands.registerCommand("Start Intake", new IntakeIntakeing());
+                NamedCommands.registerCommand("Start Intake", new IntakeOut());
                 NamedCommands.registerCommand("Intake back in", new IntakeIdle());
                 NamedCommands.registerCommand("Intake slow in", new setIntakePassiveUpauto());
-                NamedCommands.registerCommand("AIM", new setTurretTracking());
-                NamedCommands.registerCommand("FIRE!!!!", new setFlyWheels());
+                NamedCommands.registerCommand("AIM", new startTracking());
+                NamedCommands.registerCommand("FIRE!!!!", new startFlywheels());
                 NamedCommands.registerCommand("fix auto for red stuff",
                                 (drivetrain.runOnce(() -> drivetrain.seedFieldCentric())));
-                NamedCommands.registerCommand("Force intake start", new setIntakerollersIntake());
+                NamedCommands.registerCommand("Force intake start", new startIntake());
 
                 // new setIntakePassiveUp()
                 // (drivetrain.runOnce(() -> drivetrain.seedFieldCentric()))
@@ -99,8 +99,8 @@ public class RobotContainer {
 
         }
 
-        public final static CommandXboxController driverPad = new CommandXboxController(0);
-        public final static CommandXboxController guitar = new CommandXboxController(1);
+        public final static CommandXboxController driverController = new CommandXboxController(0);
+        public final static CommandXboxController copilotController = new CommandXboxController(1);
 
         public final static Swerve drivetrain = TunerConstants.createDrivetrain();
         public static final Turret turret = new Turret();
@@ -139,15 +139,15 @@ public class RobotContainer {
 
                 drivetrain.setDefaultCommand(
                                 // Drivetrain will execute this command periodically
-                                drivetrain.applyRequest(() -> drive.withVelocityX(-driverPad.getLeftY() * MaxSpeed) // Drive
+                                drivetrain.applyRequest(() -> drive.withVelocityX(-driverController.getLeftY() * MaxSpeed) // Drive
                                                                                                                     // forward
                                                                                                                     // with
                                                                                                                     // negative
                                                                                                                     // Y
                                                                                                                     // (forward)
-                                                .withVelocityY(-driverPad.getLeftX() * MaxSpeed) // Drive left with
+                                                .withVelocityY(-driverController.getLeftX() * MaxSpeed) // Drive left with
                                                                                                  // negative X (left)
-                                                .withRotationalRate(-driverPad.getRightX() * MaxAngularRate) // Drive
+                                                .withRotationalRate(-driverController.getRightX() * MaxAngularRate) // Drive
                                                                                                              // counterclockwise
                                                                                                              // with
                                                                                                              // negative
@@ -155,7 +155,7 @@ public class RobotContainer {
                                 ));
 
                 // driver controls
-                driverPad.start().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
+                driverController.start().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
 
                 // SmartDashboard.putNumberArray("bot Pose", new double[] {getPose().getX(),
                 // getPose().getY(), getPose().getRotation().getRadians()});
@@ -163,17 +163,18 @@ public class RobotContainer {
                 // driverPad.y().onTrue (drivetrain.runOnce( () -> drivetrain.resetOdometry(new
                 // Pose2d(1.911, 4.030, Rotation2d.fromDegrees(0)))));
 
-                driverPad.a().whileTrue(drivetrain.applyRequest(() -> brake));
-                driverPad.rightBumper().onTrue(new setIntakerollersIntake());
-                driverPad.rightTrigger().whileTrue(new StartRightPassing());
-                driverPad.leftTrigger().whileTrue(new StartLeftPassing());
-                driverPad.rightTrigger().onTrue(new hoodToPoint());
-                driverPad.leftTrigger().onTrue(new hoodToPoint());
-                driverPad.povDown().whileTrue(new setHoodTracking());
+                driverController.x().whileTrue(drivetrain.applyRequest(() -> brake)); // x locks wheels
+                driverController.rightBumper().onTrue(new startIntake()); // turns on intake rollers
+                driverController.rightTrigger().whileTrue(new StartRightPassing()); // passes balls for the right side
+                driverController.leftTrigger().whileTrue(new StartLeftPassing()); // passes balls for the left side
+                // testing controls for driverPad 
+                driverController.y().onTrue(new startTracking()); // begins turret tracking
+                driverController.b().whileTrue(new startFlywheels()).onFalse(new zeroHood()); // shoots fuel
+
 
                 // AimToPass
 
-                driverPad.y().onTrue(
+                driverController.y().onTrue(
                                 drivetrain.runOnce(() -> {
                                         if (DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Blue) {
                                                 drivetrain.resetOdometry(
@@ -186,7 +187,7 @@ public class RobotContainer {
                                         }
                                 }));
 
-                driverPad.x().onTrue(
+                driverController.x().onTrue(
                                 drivetrain.runOnce(() -> {
                                         if (DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Blue) {
                                                 drivetrain.resetOdometry(
@@ -199,7 +200,7 @@ public class RobotContainer {
                                         }
                                 }));
 
-                driverPad.b().onTrue(
+                driverController.b().onTrue(
                                 drivetrain.runOnce(() -> {
                                         if (DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Blue) {
                                                 drivetrain.resetOdometry(
@@ -223,16 +224,14 @@ public class RobotContainer {
                 // guitar.povDown().whileTrue(new setFlyWheels());
                 // driverPad.a().onFalse(new setIntakeStop());
 
-                guitar.x().onTrue(new IntakeIntakeing()); // the green button
-                guitar.a().whileTrue((new IntakeIdle())); // the yellow button
-                guitar.b().whileTrue(new setIntakePassiveUp()); // the red button
-                guitar.povDown().onTrue(new setIntakerollersIntake()); // the blue button
-                guitar.rightBumper().onTrue(new setTurretTracking());
-                guitar.rightTrigger()
-                        .whileTrue(new setFlyWheels())
-                        .onFalse(new hoodToZero()); // down on the strum bar
-                guitar.leftTrigger().whileTrue(new setKickerBackPassive()); // up on the strum bar
-                guitar.povDown().onTrue(new hoodToZero()); //sets hood to zero
+                copilotController.x().onTrue(new IntakeOut()); // pushes intake out
+                copilotController.b().whileTrue(new IntakeIn()); // pulls intake in
+                copilotController.a().whileTrue((new IntakeIdle())); // idk
+                copilotController.leftBumper().onTrue(new startIntake()); // turns on intake rollers
+                copilotController.rightBumper().onTrue(new startTracking()); // begins turret tracking
+                copilotController.rightTrigger().whileTrue(new startFlywheels()).onFalse(new zeroHood()); // shoots fuel
+                copilotController.leftTrigger().whileTrue(new reverseIndexerHopper()); // unjams the indexer
+                copilotController.povDown().onTrue(new zeroHood()); // sets hood to zero
             
                 // driverPad.b().whileTrue(drivetrain.pointAtHubCommand(() ->
                 // -driverPad.getLeftY() * MaxSpeed, () -> -driverPad.getLeftX() * MaxSpeed));

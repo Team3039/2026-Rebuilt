@@ -226,7 +226,7 @@ public class Turret extends SubsystemBase {
 
 			// In the Manual state, the Turret is controlled directly by the operator
 			case MANUAL:
-				setTurretPercent(RobotContainer.driverPad.getLeftY() * 0.3);
+				setTurretPercent(RobotContainer.driverController.getLeftY() * 0.3);
 				break;
 
 			// In the Position state, the Turret is controlled by the setpoint

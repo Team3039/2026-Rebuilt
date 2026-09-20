@@ -16,9 +16,9 @@ import frc.robot.subsystems.Turret;
 import frc.robot.subsystems.Turret.TurretState;;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class StartRightPassing extends Command {
+public class startRightPassing extends Command {
   /** Creates a new SetTurretManualOverride. */
-  public StartRightPassing() {
+  public startRightPassing() {
     addRequirements(RobotContainer.flywheel);
     addRequirements(RobotContainer.turret);
 
